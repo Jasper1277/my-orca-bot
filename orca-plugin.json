@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 2,
+  "id": "bot-helm",
+  "name": "My Orca Bot",
+  "version": "0.1.0",
+  "description": "Orca Bots 的分组、主 Bot 调度与 Grok 风格头像工坊（右侧栏面板 + 本地 worker）。",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "worker/main.mjs",
+  "capabilities": [{ "kind": "storage:own" }, { "kind": "notifications:show" }],
+  "contributes": {
+    "panels": [
+      {
+        "id": "helm",
+        "title": "My Orca Bot",
+        "icon": "bot",
+        "entry": "panel.html",
+        "ui": "html"
+      }
+    ]
+  }
+}
