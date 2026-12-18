@@ -91,9 +91,25 @@ function toast(message, kind = 'info') {
   )
 }
 
+// Orca validates plugin.request input as strict JSON (z.json()): an own property whose value is
+// `undefined` fails with "input: Invalid input". Strip those (and other non-JSON values) first.
+function jsonSafe(value) {
+  if (value === undefined || typeof value === 'function' || typeof value === 'symbol') return undefined
+  if (value === null || typeof value !== 'object') {
+    return typeof value === 'number' && !Number.isFinite(value) ? null : value
+  }
+  if (Array.isArray(value)) return value.map((entry) => (jsonSafe(entry) === undefined ? null : jsonSafe(entry)))
+  const out = {}
+  for (const [key, entry] of Object.entries(value)) {
+    const clean = jsonSafe(entry)
+    if (clean !== undefined) out[key] = clean
+  }
+  return out
+}
+
 async function request(name, input = {}) {
   try {
-    return await window.orca.plugin.request(name, input)
+    return await window.orca.plugin.request(name, jsonSafe(input))
   } catch (error) {
     return { ok: false, error: error?.message || String(error) }
   }
@@ -1461,7 +1477,7 @@ function confirmDeleteBot(bot) {
 async function requestWithTimeout(name, input, timeoutMs) {
   if (window.orca?.plugin?.request) {
     try {
-      const output = await window.orca.plugin.request(name, input, { timeoutMs })
+      const output = await window.orca.plugin.request(name, jsonSafe(input), { timeoutMs })
       return output && typeof output === 'object' ? output : { ok: false, error: '没有返回数据' }
     } catch (error) {
       return { ok: false, error: error?.message || String(error) }
