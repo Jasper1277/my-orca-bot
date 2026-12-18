@@ -11,16 +11,16 @@ Orca Bots 的右侧栏插件（`local.bot-helm`）：**Bot 分组**、**主 Bot 
 **从 GitHub 安装**（推荐）：
 
 ```bash
-orca plugin install Jasper1277/orca-bot-helm
+orca plugin install Jasper1277/my-orca-bot
 ```
 
 Orca 会拉取仓库并校验，显示插件申请的权限（`trusted-worker`：本机完整 Node 进程；能力：`storage:own`、`notifications:show`）和指纹，按提示确认：
 
 ```bash
-orca plugin install Jasper1277/orca-bot-helm --approve ap1-xxxxxxxx
+orca plugin install Jasper1277/my-orca-bot --approve ap1-xxxxxxxx
 ```
 
-也可以用版本 tag 固定安装：`orca plugin install Jasper1277/orca-bot-helm@v0.1.0`。
+也可以用版本 tag 固定安装：`orca plugin install Jasper1277/my-orca-bot@v0.1.0`。
 
 **从本地文件夹安装**（开发或私下分享）：
 
