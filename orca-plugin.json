@@ -2,8 +2,12 @@
   "manifestVersion": 2,
   "id": "bot-helm",
   "name": "My Orca Bot",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Orca Bots 的分组、主 Bot 调度与 Grok 风格头像工坊（右侧栏面板 + 本地 worker）。",
+  "author": { "name": "Jasper1277", "url": "https://github.com/Jasper1277" },
+  "license": "MIT",
+  "repository": "https://github.com/Jasper1277/my-orca-bot",
+  "homepage": "https://github.com/Jasper1277/my-orca-bot#readme",
   "engines": {
     "orca": ">=1.4.246"
   },

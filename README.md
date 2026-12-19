@@ -1,6 +1,6 @@
 # My Orca Bot
 
-Orca Bots 的右侧栏插件（`local.bot-helm`）：**Bot 分组**、**主 Bot 调度**、**Grok Bot 风格头像**。
+Orca Bots 的右侧栏插件：**Bot 分组**、**主 Bot 调度**、**Grok Bot 风格头像**。本地文件夹安装的 key 是 `local.bot-helm`，从 GitHub 安装的 key 是 `jasper1277.bot-helm`。
 
 面板由 `panel.html` + `panel.css` + `panel.js`（普通 ES 模块，无构建步骤）组成；数据与 Orca 调用由 `worker/main.mjs`（`trusted-worker`）负责：worker 通过本机 `orca-runtime.json` 里的命名管道连到正在运行的 Orca 桌面端，以 owner 身份调用 `bots.update` / `bots.delete` / `bots.createOffer` / `bots.avatar.upload` 等 RPC。
 
@@ -20,7 +20,7 @@ Orca 会拉取仓库并校验，显示插件申请的权限（`trusted-worker`�
 orca plugin install Jasper1277/my-orca-bot --approve ap1-xxxxxxxx
 ```
 
-也可以用版本 tag 固定安装：`orca plugin install Jasper1277/my-orca-bot@v0.1.0`。
+也可以用版本 tag 固定安装：`orca plugin install Jasper1277/my-orca-bot@v0.1.1`。
 
 **从本地文件夹安装**（开发或私下分享）：
 
